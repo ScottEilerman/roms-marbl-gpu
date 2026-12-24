@@ -73,16 +73,19 @@ module formulas
   real(rp), parameter, public :: lmd_r3 = 1.0_rp / 3.0_rp
   real(rp), parameter, public :: lmd_r4 = 0.25_rp
   real(rp), parameter, public :: lmd_eps = 1.0e-20_rp
-  real(rp), parameter, public :: lmd_Vtsq_fix = 1.8_rp
+  ! Extra factor on Vtsq, the unresolved shear in the bulk Richardson number:
+  ! 1.0 leaves it out (release 0.3.1 has 1.8, on top of lmd_Cv = 1.8).
+  real(rp), parameter, public :: lmd_Vtsq_fix = 1.0_rp
   real(rp), parameter, public :: lmd_smooth_c = 1.0_rp / 12.0_rp
   real(rp), parameter, public :: lmd_smooth_c1 = 3.0_rp / 16.0_rp
   ! The CPU's literal (lmd_kpp_mod.F90:509), not 1/3.
   real(rp), parameter, public :: lmd_ustar_w = 0.333333333333_rp
 
-  ! Paulson-Simpson Jerlov type 1 (Jwt=1).
-  real(rp), parameter, public :: jwt1_mu1 = 0.35_rp
-  real(rp), parameter, public :: jwt1_mu2 = 23.0_rp
-  real(rp), parameter, public :: jwt1_r1 = 0.58_rp
+  ! Paulson-Simpson Jerlov type IB. The names say jwt1 because release 0.3.1 has
+  ! type I here (0.35, 23.0, 0.58).
+  real(rp), parameter, public :: jwt1_mu1 = 1.0_rp
+  real(rp), parameter, public :: jwt1_mu2 = 17.0_rp
+  real(rp), parameter, public :: jwt1_r1 = 0.67_rp
 
   ! Jackett-McDougall 1995, DUKO_2001 reference T,S for K0_Duk.
   real(rp), parameter, public :: eos_r00 = 999.842594_rp
