@@ -272,7 +272,7 @@ contains
     msf%flux_o2  = merge(1_ip, 0_ip, lflux_gas_o2)
     msf%flux_co2 = merge(1_ip, 0_ip, lflux_gas_co2)
     msf%nhx_emis = merge(1_ip, 0_ip, lcompute_nhx_surface_emis)
-    msf%xkw_coeff = xkw_coeff
+    msf%xkw_coeff = 1.0_rp * xkw_coeff  ! sensitivity: scaled gas transfer
     msf%mass_to_vol = rho_sw * (1.0e3_rp * mass2kg * m2len**3)
     msf%dust_po4_fac  = (0.00105_rp * 0.15_rp / molw_P)  * mass2g * mol_prefix
     msf%dust_sio3_fac = (0.308_rp * 0.075_rp / molw_Si) * mass2g * mol_prefix
